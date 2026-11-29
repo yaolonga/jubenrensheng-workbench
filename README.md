@@ -1,3 +1,5 @@
+[中文](README.md) | [English](README.en.md)
+
 # jubenrensheng-workbench
 
 剧本人生工作台。
