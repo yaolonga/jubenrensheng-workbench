@@ -6,7 +6,7 @@
 
 Scripted Life Workbench (`jubenrensheng-workbench`) is an AI generation workbench. It expands a one-sentence, natural-language life-script description into script illustrations, subtitles and a voiceover script, and supports one-click export to JianYing for further editing.
 
-The project is at an early planning stage; the repository does not yet contain runnable code.
+The v1 runnable code is ready (see "Getting Started"); the four core capabilities below are implemented and verified locally.
 
 ## Table of Contents
 
@@ -21,29 +21,59 @@ The project is at an early planning stage; the repository does not yet contain r
 
 ## Features
 
-Aiming to generate script illustrations, subtitles and a voiceover script from a single sentence, the project plans to provide:
+Aiming to generate script illustrations, subtitles and a voiceover script from a single sentence, the project provides:
 
 - **One-sentence creation**: start the whole pipeline from a one-sentence life-script description.
 - **Script illustrations**: generate illustrations from the script.
 - **Subtitles and voiceover script**: produce subtitle text and a voiceover script ready for dubbing and editing.
-- **One-click JianYing export**: export the result as a JianYing project for further editing.
+- **One-click JianYing export**: pack the result as a JianYing material package (ZIP: all images + voiceovers + a subtitle/material list) to import into JianYing for further editing.
 
-> These capabilities are planned and are not implemented yet.
+> The LLM goes through a generic custom provider (OpenAI-compatible / OpenAI Responses / Anthropic — pick one, see `.env.example`); images use an OpenAI Images-compatible API; voiceover uses Breeze TTS 2; all data stays local.
 
 ## Project Status
 
-The project is at an early stage. What exists today is the repository setup and the collaboration pipeline:
+The project is at an early stage. What exists today is the repository setup, the collaboration pipeline, and the v1 runnable code:
 
 - [x] Initialize the repository and bilingual documentation
 - [x] Connect a resident coding agent and set up the Issue/PR workflow
-- [ ] Core script-generation pipeline
-- [ ] Script illustrations
-- [ ] Subtitles and voiceover script
-- [ ] One-click JianYing export
+- [x] Core script-generation pipeline
+- [x] Script illustrations
+- [x] Subtitles and voiceover script
+- [x] One-click JianYing export
+
+v1 (2026-12-02) is implemented and verified locally: two-phase script generation (outline + segmented expansion), per-scene image generation / Chinese-description redraw, per-scene Breeze voiceover, a player, full-voiceover and MP4 video export, and the JianYing material-package ZIP. Video export needs ffmpeg installed locally.
 
 ## Getting Started
 
-The repository does not yet contain runnable code, so there are no installation or run instructions. Once the core features are usable, this section will cover requirements, setup and usage examples.
+```bash
+npm install
+cp .env.example .env   # fill in your keys
+npm start
+```
+
+Open http://localhost:3000.
+
+Configuration (`.env`, pick one provider — no vendor is hard-coded):
+
+```env
+# OpenAI-compatible Chat Completions
+LLM_PROVIDER=openai-compatible
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_API_KEY=sk-xxxx
+LLM_MODEL=gpt-4o-mini
+
+# Or OpenAI Responses API: LLM_PROVIDER=openai-responses (same three settings)
+# Or Anthropic: LLM_PROVIDER=anthropic, ANTHROPIC_BASE_URL / ANTHROPIC_API_KEY / ANTHROPIC_MODEL
+```
+
+Images and voiceover are also configured in `.env`: `IMAGE_BASE_URL` / `IMAGE_API_KEY` / `IMAGE_MODEL` (OpenAI Images-compatible API) and `BREEZE_API_KEY` / `BREEZE_VOICE_ID` (Breeze TTS 2). Video export, full-voiceover merging and BGM synthesis need ffmpeg installed locally (`ffmpeg -version` should print a version); without it, scripts, images, voiceovers and the JianYing material package still work — only video export reports that ffmpeg is missing.
+
+Tests (local mock services, no real paid APIs are called):
+
+```bash
+npm test            # the three LLM adapters + script generation
+npm run test:export # ffmpeg smoke test: audio merge + video render
+```
 
 ## Repository Structure
 
@@ -51,7 +81,28 @@ The repository does not yet contain runnable code, so there are no installation 
 .
 ├── README.md       # Chinese README
 ├── README.en.md    # English README
-└── .gitignore      # Git ignore rules
+├── .gitignore      # Git ignore rules
+├── .env.example    # Config template (placeholders only, no real keys)
+├── package.json    # Dependencies and start script (npm start)
+├── server.js       # Entry point
+├── src/
+│   ├── config.js       # Environment-variable config
+│   ├── app.js          # Express app
+│   ├── routes.js       # API routes
+│   ├── store.js        # Local JSON store (data/db.json)
+│   ├── scriptgen.js    # Script generation: outline + segmented expansion
+│   ├── llm/            # Generic LLM interface generateText
+│   │   ├── index.js            # Entry point; provider errors pass through verbatim
+│   │   ├── openaiCompatible.js # Chat Completions adapter
+│   │   ├── openaiResponses.js  # Responses API adapter
+│   │   └── anthropic.js        # Messages API adapter
+│   ├── image.js        # Image generation (OpenAI Images-compatible)
+│   ├── tts.js          # Breeze TTS 2 (serial queue)
+│   └── exporter.js     # ffmpeg: audio merge / video render / BGM / ZIP
+├── public/         # Static frontend (index.html / app.js / style.css)
+├── test/           # Mock service + adapter / script / export tests
+├── data/           # Local data (not committed)
+└── assets/         # Images / voiceovers / exports (not committed)
 ```
 
 ## Contributing

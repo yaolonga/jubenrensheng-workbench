@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>人生副本 AI 生成</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>人生副本 AI 生成</h1>
+      <p class="sub">
+        主题 → 剧本 → 图片 → 配音 → 成片 · 标准品（本地运行，数据只存本机）
+      </p>
+      <div id="health" class="health">正在检查服务状态…</div>
+    </header>
+
+    <main>
+      <!-- 作品库 -->
+      <section id="libraryView">
+        <h2>新建作品</h2>
+        <form id="createForm" class="card">
+          <label
+            >主题
+            <input
+              id="fTheme"
+              required
+              placeholder="例如：一个外卖员一生"
+              maxlength="60"
+          /></label>
+          <label
+            >基调
+            <select id="fTone">
+              <option>扎心现实</option>
+              <option>温情治愈</option>
+              <option>爽文逆袭</option>
+              <option>遗憾青春</option>
+              <option>爱情励志</option>
+            </select>
+          </label>
+          <label
+            >画面风格
+            <select id="fStyle">
+              <option>2D动漫</option>
+              <option>电影写实</option>
+            </select>
+          </label>
+          <label
+            >时长：<span id="fDurLabel">10 分钟</span>
+            <input
+              id="fDur"
+              type="range"
+              min="1"
+              max="20"
+              value="10"
+              step="1"
+            />
+          </label>
+          <label
+            >画面比例
+            <select id="fRatio">
+              <option value="9:16">竖屏 9:16（默认）</option>
+              <option value="16:9">横屏 16:9</option>
+            </select>
+          </label>
+          <fieldset id="charFieldset">
+            <legend>角色设定（最多 6 个，可留空）</legend>
+            <div id="charList"></div>
+            <button type="button" id="addCharBtn">+ 加一个角色</button>
+          </fieldset>
+          <button type="submit" class="primary">生成剧本</button>
+          <p class="hint">
+            剧本分两段生成：先出大纲 + 主角卡，再分段扩写。生成需要先在 .env
+            里配好大模型。
+          </p>
+        </form>
+
+        <h2>我的作品</h2>
+        <div id="projectList" class="grid"></div>
+      </section>
+
+      <!-- 作品详情 -->
+      <section id="detailView" hidden>
+        <button id="backBtn">← 返回作品库</button>
+        <h2 id="dTitle"></h2>
+        <p id="dMeta" class="sub"></p>
+        <p id="dHook" class="hook"></p>
+
+        <div class="card">
+          <h3>播放器</h3>
+          <div id="player" class="player vertical">
+            <img id="pImg" alt="场景图" />
+            <div id="pOpening" class="opening" hidden></div>
+            <div id="pSub" class="subtitle"></div>
+          </div>
+          <div class="controls">
+            <button id="playBtn" class="primary">▶ 播放</button>
+            <button id="prevBtn">上一幕</button>
+            <button id="nextBtn">下一幕</button>
+            <span id="pProgress"></span>
+          </div>
+          <p class="hint">
+            没有配音的幕会用浏览器语音朗读兜底；配音在下面故事板里按幕生成。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>发布设置（播放器和导出视频共用）</h3>
+          <label><input type="checkbox" id="sBgmEnabled" /> 背景音乐</label>
+          <label
+            >曲目
+            <select id="sBgmTrack">
+              <option>温情</option>
+              <option>励志</option>
+              <option>遗憾</option>
+              <option>爽文</option>
+            </select>
+            <button type="button" id="bgmPreviewBtn">试听</button>
+            <audio id="bgmAudio" controls hidden></audio>
+          </label>
+          <label
+            >音量
+            <input
+              id="sBgmVol"
+              type="range"
+              min="0"
+              max="1"
+              step="0.1"
+              value="0.5"
+          /></label>
+          <label
+            >上传自己的音乐（≤15MB）
+            <input id="sBgmUpload" type="file" accept="audio/*" />
+          </label>
+          <label
+            >转场
+            <select id="sTransition">
+              <option value="fade">淡入淡出</option>
+              <option value="none">无</option>
+            </select>
+          </label>
+          <label
+            ><input type="checkbox" id="sOpening" checked /> 开场：前 6 幕快切
+            0.4 秒，再定格钩子 + 标题约 2.2 秒</label
+          >
+          <button id="saveSettingsBtn" class="primary">保存发布设置</button>
+        </div>
+
+        <div class="card">
+          <h3>一键导出</h3>
+          <div class="controls">
+            <button id="fillImgBtn">补齐全部图片</button>
+            <button id="fillAudioBtn">补齐全部配音</button>
+            <button id="expAudioBtn">导出完整配音 MP3</button>
+            <button id="expVideoBtn">导出视频 MP4</button>
+            <button id="expZipBtn">
+              一键导出剪映素材包（图片 + 配音 + 素材清单）
+            </button>
+            <button id="matListBtn">查看素材清单</button>
+          </div>
+          <p id="exportStatus" class="hint"></p>
+          <pre id="matList" hidden></pre>
+        </div>
+
+        <div class="card">
+          <h3>角色设定</h3>
+          <div id="dCharList"></div>
+          <button id="saveCharsBtn" class="primary">保存角色</button>
+          <p class="hint">改角色后，已有图片不会自动变，需要在故事板里重绘。</p>
+        </div>
+
+        <h3>故事板</h3>
+        <div id="sceneList"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
