@@ -30,10 +30,12 @@ async function checkHealth() {
     const h = await api("/api/health");
     const el = $("#health");
     el.textContent = `服务正常｜大模型：${h.llmProvider}${h.llmConfigured ? "（已配 key）" : "（未配 key，先配 .env）"}｜图片：${h.imageConfigured ? "已配" : "未配"}｜配音：${h.breezeConfigured ? "已配" : "未配"}｜ffmpeg：${h.ffmpeg ? "可用" : "不可用（视频导出需要安装）"}`;
+    el.title = el.textContent;
     el.classList.toggle("bad", !h.llmConfigured);
   } catch (e) {
     const el = $("#health");
     el.textContent = "服务异常：" + e.message;
+    el.title = el.textContent;
     el.classList.add("bad");
   }
 }
@@ -83,7 +85,7 @@ async function loadProjects() {
     const d = document.createElement("div");
     d.className = "proj";
     d.innerHTML = `
-      ${p.cover ? `<img src="/assets/${esc(p.cover)}">` : '<div style="height:120px;background:#222;border-radius:6px"></div>'}
+      ${p.cover ? `<img src="/assets/${esc(p.cover)}" alt="">` : '<div class="cover noimg"></div>'}
       <div class="t">${esc(p.title)}</div>
       <div class="m">${esc(p.tone)}｜${esc(p.visualStyle)}｜${esc(p.aspectRatio)}｜${p.sceneCount} 幕｜图 ${p.imageCount}/${p.sceneCount}｜音 ${p.audioCount}/${p.sceneCount}｜${esc(p.status)}</div>`;
     d.onclick = () => openDetail(p.id);
@@ -157,6 +159,8 @@ async function openDetail(id) {
   $("#libraryView").hidden = true;
   $("#detailView").hidden = false;
   renderDetail();
+  setActiveView("detail");
+  window.scrollTo({ top: 0 });
 }
 
 function renderDetail() {
@@ -292,6 +296,7 @@ function initPlayer() {
     stopPlayback();
     $("#detailView").hidden = true;
     $("#libraryView").hidden = false;
+    setActiveView("library");
     loadProjects();
   };
 }
@@ -528,6 +533,96 @@ function initDetailActions() {
   };
 }
 
+// ---------- 工作台外壳：左侧导航 / 主题 ----------
+const THEME_KEY = "jbrs-theme-mode";
+const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getThemeMode() {
+  try {
+    const mode = localStorage.getItem(THEME_KEY);
+    return mode === "light" || mode === "dark" || mode === "system"
+      ? mode
+      : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function applyTheme(mode) {
+  const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themeMode = mode;
+  document.querySelectorAll(".theme-btn").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.themeMode === mode));
+  });
+  try {
+    localStorage.setItem(THEME_KEY, mode);
+  } catch {
+    /* 存不了就只在本次会话生效 */
+  }
+}
+
+function setActiveView(view) {
+  const detail = view === "detail";
+  document.querySelectorAll(".nav-item[data-nav]").forEach((el) => {
+    const active = el.dataset.nav === view;
+    el.classList.toggle("active", active);
+    if (active) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+  $("#pageTitle").textContent = detail ? "作品详情" : "作品库";
+  $("#pageSub").textContent = detail
+    ? "播放器 · 发布设置 · 角色 · 故事板"
+    : "新建作品 · 管理你的剧本项目";
+  const navDetail = $("#navDetail");
+  if (navDetail) {
+    navDetail.disabled = !current;
+    $("#navDetailLabel").textContent = current ? current.title : "未打开";
+    navDetail.title = current ? current.title : "先打开一个作品";
+  }
+}
+
+function showDetailView() {
+  if (!current) return;
+  $("#libraryView").hidden = true;
+  $("#detailView").hidden = false;
+  setActiveView("detail");
+  window.scrollTo({ top: 0 });
+}
+
+function showLibraryView(target) {
+  if (!$("#detailView").hidden) $("#backBtn").click();
+  setActiveView("library");
+  if (target) {
+    setTimeout(() => {
+      const el = $(target);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function initShell() {
+  applyTheme(getThemeMode());
+  document.querySelectorAll(".theme-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.themeMode));
+  });
+  themeMedia.addEventListener("change", () => {
+    if (getThemeMode() === "system") applyTheme("system");
+  });
+  $("#navLibrary").addEventListener("click", () => showLibraryView());
+  $("#navCreate").addEventListener("click", () =>
+    showLibraryView("#createForm"),
+  );
+  $("#newProjectBtn").addEventListener("click", () =>
+    showLibraryView("#createForm"),
+  );
+  $("#navDetail").addEventListener("click", showDetailView);
+  setActiveView($("#detailView").hidden ? "library" : "detail");
+}
+
+initShell();
 initCreate();
 initPlayer();
 initDetailActions();
