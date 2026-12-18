@@ -44,6 +44,37 @@ router.get("/config", (req, res) => {
   });
 });
 
+// ---------- 模型配置（独立页面） ----------
+router.get("/model-config", (req, res) => {
+  res.json(config.publicModelConfig());
+});
+
+router.put("/model-config", (req, res) => {
+  res.json(config.saveModelConfig(req.body || {}));
+});
+
+// 用当前表单值测试大模型连通性（不写盘；API Key 留空时沿用已保存的值）
+router.post(
+  "/model-config/test",
+  asyncHandler(async (req, res) => {
+    const llm = config.llmCandidate((req.body || {}).llm || {});
+    const startedAt = Date.now();
+    const text = await generateText({
+      system: "你是配置连通性测试助手。",
+      user: "请只回复：连接成功",
+      json: false,
+      llm,
+    });
+    res.json({
+      ok: true,
+      provider: llm.provider,
+      model: llm.model,
+      reply: String(text).trim().slice(0, 200),
+      latencyMs: Date.now() - startedAt,
+    });
+  }),
+);
+
 // ---------- 作品 ----------
 router.get("/projects", (req, res) => {
   res.json(store.listProjects());

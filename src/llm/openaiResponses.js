@@ -3,8 +3,7 @@
 const config = require("../config");
 const { postJson } = require("./index");
 
-async function generate({ system, user, json }) {
-  const llm = config.llm;
+async function generate({ system, user, json, llm = config.llm }) {
   const body = {
     model: llm.model,
     instructions: system,

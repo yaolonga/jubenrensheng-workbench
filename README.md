@@ -56,7 +56,10 @@ npm start
 
 打开 http://localhost:3000 。
 
-配置（`.env`，三选一，不写死厂商）：
+模型配置有两种方式：
+
+1. **页面配置（推荐）**：启动后点击左侧导航「设置 → 模型配置」，在独立页面里填写大模型、图片生成、配音的地址 / Key / 模型并保存，可一键测试大模型连接。保存后立即生效，配置只存在本机 `data/model-settings.json`，优先级高于 `.env`。
+2. **`.env` 文件**（三选一，不写死厂商，未在页面保存时生效）：
 
 ```env
 # OpenAI 兼容 Chat Completions
@@ -69,12 +72,12 @@ LLM_MODEL=gpt-4o-mini
 # 或 Anthropic：LLM_PROVIDER=anthropic，ANTHROPIC_BASE_URL / ANTHROPIC_API_KEY / ANTHROPIC_MODEL
 ```
 
-图片、配音也在 `.env` 里配：`IMAGE_BASE_URL` / `IMAGE_API_KEY` / `IMAGE_MODEL`（OpenAI Images 兼容接口），`BREEZE_API_KEY` / `BREEZE_VOICE_ID`（Breeze TTS 2）。视频导出、完整配音合成、BGM 合成需要本机安装 ffmpeg（`ffmpeg -version` 有输出即可）；没装的话，剧本、图片、配音、剪映素材包都能用，只有视频导出会报错提示安装。
+图片、配音同样可在页面或 `.env` 里配：`IMAGE_BASE_URL` / `IMAGE_API_KEY` / `IMAGE_MODEL`（OpenAI Images 兼容接口），`BREEZE_API_KEY` / `BREEZE_VOICE_ID`（Breeze TTS 2）。视频导出、完整配音合成、BGM 合成需要本机安装 ffmpeg（`ffmpeg -version` 有输出即可）；没装的话，剧本、图片、配音、剪映素材包都能用，只有视频导出会报错提示安装。
 
 测试（本地 mock 服务，不调用真实付费 API）：
 
 ```bash
-npm test            # 三个 LLM 适配器 + 剧本生成
+npm test            # 三个 LLM 适配器 + 剧本生成 + 模型配置
 npm run test:export # ffmpeg 冒烟：音频合成 + 视频渲染
 ```
 
@@ -102,7 +105,7 @@ npm run test:export # ffmpeg 冒烟：音频合成 + 视频渲染
 │   ├── image.js        # 图片生成（OpenAI Images 兼容）
 │   ├── tts.js          # Breeze TTS 2（串行队列）
 │   └── exporter.js     # ffmpeg：音频合成 / 视频渲染 / BGM / ZIP
-├── public/         # 静态前端（index.html / app.js / style.css）
+├── public/         # 静态前端（index.html / app.js / shell.js / config-page.js / style.css / config-page.css）
 ├── test/           # mock 服务 + 适配器 / 剧本 / 导出测试
 ├── data/           # 本地数据（git 不提交）
 └── assets/         # 图片 / 配音 / 导出文件（git 不提交）

@@ -59,11 +59,10 @@ function extractJson(raw) {
   throw new Error(`无法从模型返回中解析 JSON：${s.slice(0, 500)}`);
 }
 
-async function generateText({ system, user, json = false }) {
-  const llm = config.llm;
+async function generateText({ system, user, json = false, llm = config.llm }) {
   if (!llm.apiKey) {
     throw new Error(
-      `未配置大模型 API Key：请在 .env 里设置 ${llm.provider === "anthropic" ? "ANTHROPIC_API_KEY" : "LLM_API_KEY"}（提供商 ${llm.provider}）`,
+      `未配置大模型 API Key：请在「模型配置」页面填写，或在 .env 里设置 ${llm.provider === "anthropic" ? "ANTHROPIC_API_KEY" : "LLM_API_KEY"}（提供商 ${llm.provider}）`,
     );
   }
   let adapter;
@@ -77,7 +76,7 @@ async function generateText({ system, user, json = false }) {
       `不支持的 LLM_PROVIDER：${llm.provider}（可选 openai-compatible / openai-responses / anthropic）`,
     );
 
-  const raw = await adapter.generate({ system, user, json });
+  const raw = await adapter.generate({ system, user, json, llm });
   if (!json) return raw;
   return extractJson(raw);
 }

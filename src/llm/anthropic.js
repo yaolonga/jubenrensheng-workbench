@@ -3,8 +3,7 @@
 const config = require("../config");
 const { postJson } = require("./index");
 
-async function generate({ system, user, json }) {
-  const llm = config.llm;
+async function generate({ system, user, json, llm = config.llm }) {
   const userContent = json
     ? `${user}\n\n请只返回 JSON，不要附加任何解释文字。`
     : user;
