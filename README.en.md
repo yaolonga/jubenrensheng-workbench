@@ -53,7 +53,10 @@ npm start
 
 Open http://localhost:3000.
 
-Configuration (`.env`, pick one provider — no vendor is hard-coded):
+Model configuration has two options:
+
+1. **In the app (recommended)**: open **Settings → Model Configuration** in the left sidebar, fill in the LLM, image generation and voiceover base URL / key / model on the dedicated page and save; you can test the LLM connection with one click. Changes take effect immediately and are stored locally in `data/model-settings.json`, overriding `.env`.
+2. **`.env` file** (pick one provider — no vendor is hard-coded; used when nothing is saved in the app):
 
 ```env
 # OpenAI-compatible Chat Completions
@@ -66,12 +69,12 @@ LLM_MODEL=gpt-4o-mini
 # Or Anthropic: LLM_PROVIDER=anthropic, ANTHROPIC_BASE_URL / ANTHROPIC_API_KEY / ANTHROPIC_MODEL
 ```
 
-Images and voiceover are also configured in `.env`: `IMAGE_BASE_URL` / `IMAGE_API_KEY` / `IMAGE_MODEL` (OpenAI Images-compatible API) and `BREEZE_API_KEY` / `BREEZE_VOICE_ID` (Breeze TTS 2). Video export, full-voiceover merging and BGM synthesis need ffmpeg installed locally (`ffmpeg -version` should print a version); without it, scripts, images, voiceovers and the JianYing material package still work — only video export reports that ffmpeg is missing.
+Images and voiceover can also be configured in the page or `.env`: `IMAGE_BASE_URL` / `IMAGE_API_KEY` / `IMAGE_MODEL` (OpenAI Images-compatible API) and `BREEZE_API_KEY` / `BREEZE_VOICE_ID` (Breeze TTS 2). Video export, full-voiceover merging and BGM synthesis need ffmpeg installed locally (`ffmpeg -version` should print a version); without it, scripts, images, voiceovers and the JianYing material package still work — only video export reports that ffmpeg is missing.
 
 Tests (local mock services, no real paid APIs are called):
 
 ```bash
-npm test            # the three LLM adapters + script generation
+npm test            # the three LLM adapters + script generation + model configuration
 npm run test:export # ffmpeg smoke test: audio merge + video render
 ```
 
@@ -99,7 +102,7 @@ npm run test:export # ffmpeg smoke test: audio merge + video render
 │   ├── image.js        # Image generation (OpenAI Images-compatible)
 │   ├── tts.js          # Breeze TTS 2 (serial queue)
 │   └── exporter.js     # ffmpeg: audio merge / video render / BGM / ZIP
-├── public/         # Static frontend (index.html / app.js / style.css)
+├── public/         # Static frontend (index.html / app.js / shell.js / config-page.js / style.css / config-page.css)
 ├── test/           # Mock service + adapter / script / export tests
 ├── data/           # Local data (not committed)
 └── assets/         # Images / voiceovers / exports (not committed)

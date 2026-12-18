@@ -19,7 +19,9 @@ function synthesize({ text, voiceId, outPath }) {
 async function doSynthesize({ text, voiceId, outPath }) {
   const b = config.breeze;
   if (!b.apiKey) {
-    throw new Error("未配置配音：请在 .env 里设置 BREEZE_API_KEY");
+    throw new Error(
+      "未配置配音：请在「模型配置」页面填写，或在 .env 里设置 BREEZE_API_KEY",
+    );
   }
   const url = `${b.baseUrl}/v1/text-to-speech/${encodeURIComponent(voiceId || b.voiceId)}?output_format=mp3`;
   const ctrl = new AbortController();

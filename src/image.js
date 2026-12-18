@@ -44,7 +44,7 @@ async function generateImage({ prompt, aspectRatio, outPath }) {
   const img = config.image;
   if (!img.apiKey) {
     throw new Error(
-      "未配置图片生成：请在 .env 里设置 IMAGE_API_KEY（OpenAI Images 兼容接口）",
+      "未配置图片生成：请在「模型配置」页面填写，或在 .env 里设置 IMAGE_API_KEY（OpenAI Images 兼容接口）",
     );
   }
   const ctrl = new AbortController();

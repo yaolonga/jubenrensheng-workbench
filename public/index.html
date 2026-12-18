@@ -24,6 +24,7 @@
       })();
     </script>
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/config-page.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -118,6 +119,30 @@
                 <path d="m10 9 5 3-5 3z" />
               </svg>
               <span class="nav-label" id="navDetailLabel">未打开</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-title">设置</div>
+            <button
+              type="button"
+              class="nav-item"
+              id="navConfig"
+              data-nav="config"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+                <path d="M1 14h6M9 8h6M17 16h6" />
+              </svg>
+              <span class="nav-label">模型配置</span>
             </button>
           </div>
         </nav>
@@ -217,7 +242,8 @@
               </fieldset>
               <button type="submit" class="primary">生成剧本</button>
               <p class="hint">
-                剧本分两段生成：先出大纲 + 主角卡，再分段扩写。生成需要先在 .env
+                剧本分两段生成：先出大纲 +
+                主角卡，再分段扩写。生成需要先在「模型配置」页面或 .env
                 里配好大模型。
               </p>
             </form>
@@ -321,9 +347,248 @@
             <h3>故事板</h3>
             <div id="sceneList"></div>
           </section>
+
+          <!-- 模型配置 -->
+          <section id="configView" hidden>
+            <div class="config-overview">
+              <div class="overview-tile">
+                <div class="overview-head">
+                  <span>大模型</span>
+                  <span class="status-dot" id="ovLlmDot"></span>
+                </div>
+                <div class="overview-main" id="ovLlmModel">—</div>
+                <div class="overview-sub" id="ovLlmSub">加载中…</div>
+              </div>
+              <div class="overview-tile">
+                <div class="overview-head">
+                  <span>图片生成</span>
+                  <span class="status-dot" id="ovImageDot"></span>
+                </div>
+                <div class="overview-main" id="ovImageModel">—</div>
+                <div class="overview-sub" id="ovImageSub">加载中…</div>
+              </div>
+              <div class="overview-tile">
+                <div class="overview-head">
+                  <span>配音</span>
+                  <span class="status-dot" id="ovBreezeDot"></span>
+                </div>
+                <div class="overview-main" id="ovBreezeModel">—</div>
+                <div class="overview-sub" id="ovBreezeSub">加载中…</div>
+              </div>
+            </div>
+
+            <form id="modelConfigForm" autocomplete="off">
+              <div class="card config-card">
+                <div class="config-card-head">
+                  <div>
+                    <h3>大模型</h3>
+                    <p class="hint">
+                      用于生成剧本大纲、分段扩写与画面提示词翻译。
+                    </p>
+                  </div>
+                  <span class="badge" id="llmBadge">未配置</span>
+                </div>
+                <div class="config-grid">
+                  <div class="field">
+                    <label class="field-label" for="cfgLlmProvider"
+                      >提供商</label
+                    >
+                    <select id="cfgLlmProvider"></select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="cfgLlmModel"
+                      >模型名称</label
+                    >
+                    <input
+                      id="cfgLlmModel"
+                      type="text"
+                      placeholder="gpt-4o-mini"
+                    />
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" for="cfgLlmBaseUrl"
+                      >接口地址</label
+                    >
+                    <input
+                      id="cfgLlmBaseUrl"
+                      type="url"
+                      placeholder="https://api.openai.com/v1"
+                    />
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" for="cfgLlmKey">API Key</label>
+                    <div class="key-field">
+                      <input
+                        id="cfgLlmKey"
+                        type="password"
+                        autocomplete="new-password"
+                        placeholder="请输入 API Key"
+                      />
+                      <button
+                        type="button"
+                        class="key-toggle"
+                        data-key-target="cfgLlmKey"
+                      >
+                        显示
+                      </button>
+                    </div>
+                    <span class="hint" id="cfgLlmKeyHint"
+                      >尚未配置 API Key</span
+                    >
+                  </div>
+                </div>
+                <div class="config-card-actions">
+                  <button type="button" id="testLlmBtn">测试连接</button>
+                  <span
+                    id="testLlmResult"
+                    class="form-msg"
+                    role="status"
+                  ></span>
+                </div>
+              </div>
+
+              <div class="card config-card">
+                <div class="config-card-head">
+                  <div>
+                    <h3>图片生成</h3>
+                    <p class="hint">
+                      OpenAI Images 兼容接口，用于按幕生成配图。
+                    </p>
+                  </div>
+                  <span class="badge" id="imageBadge">未配置</span>
+                </div>
+                <div class="config-grid">
+                  <div class="field">
+                    <label class="field-label" for="cfgImageModel"
+                      >模型名称</label
+                    >
+                    <input
+                      id="cfgImageModel"
+                      type="text"
+                      placeholder="dall-e-3"
+                    />
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" for="cfgImageBaseUrl"
+                      >接口地址</label
+                    >
+                    <input
+                      id="cfgImageBaseUrl"
+                      type="url"
+                      placeholder="https://api.openai.com/v1"
+                    />
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" for="cfgImageKey">API Key</label>
+                    <div class="key-field">
+                      <input
+                        id="cfgImageKey"
+                        type="password"
+                        autocomplete="new-password"
+                        placeholder="请输入 API Key"
+                      />
+                      <button
+                        type="button"
+                        class="key-toggle"
+                        data-key-target="cfgImageKey"
+                      >
+                        显示
+                      </button>
+                    </div>
+                    <span class="hint" id="cfgImageKeyHint"
+                      >尚未配置 API Key</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="card config-card">
+                <div class="config-card-head">
+                  <div>
+                    <h3>配音</h3>
+                    <p class="hint">Breeze TTS 2，用于按幕生成旁白配音。</p>
+                  </div>
+                  <span class="badge" id="breezeBadge">未配置</span>
+                </div>
+                <div class="config-grid">
+                  <div class="field">
+                    <label class="field-label" for="cfgBreezeModel"
+                      >模型名称</label
+                    >
+                    <input
+                      id="cfgBreezeModel"
+                      type="text"
+                      placeholder="breeze-tts-2"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="cfgBreezeVoiceId"
+                      >音色 ID</label
+                    >
+                    <input
+                      id="cfgBreezeVoiceId"
+                      type="text"
+                      placeholder="voc_xxxx"
+                    />
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" for="cfgBreezeBaseUrl"
+                      >接口地址</label
+                    >
+                    <input
+                      id="cfgBreezeBaseUrl"
+                      type="url"
+                      placeholder="https://api.breeze.blue"
+                    />
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" for="cfgBreezeKey"
+                      >API Key</label
+                    >
+                    <div class="key-field">
+                      <input
+                        id="cfgBreezeKey"
+                        type="password"
+                        autocomplete="new-password"
+                        placeholder="请输入 API Key"
+                      />
+                      <button
+                        type="button"
+                        class="key-toggle"
+                        data-key-target="cfgBreezeKey"
+                      >
+                        显示
+                      </button>
+                    </div>
+                    <span class="hint" id="cfgBreezeKeyHint"
+                      >尚未配置 API Key</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="config-actions">
+                <button type="submit" class="primary" id="saveConfigBtn">
+                  保存配置
+                </button>
+                <button type="button" id="reloadConfigBtn">撤销修改</button>
+                <span
+                  id="saveConfigResult"
+                  class="form-msg"
+                  role="status"
+                ></span>
+              </div>
+            </form>
+            <p class="hint config-footnote">
+              保存后立即生效，配置只存在本机 data/model-settings.json；留空的
+              API Key 保持原值不变。未在页面保存过时沿用 .env 配置。
+            </p>
+          </section>
         </main>
       </div>
     </div>
+    <script src="/config-page.js"></script>
+    <script src="/shell.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>
