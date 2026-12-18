@@ -8,6 +8,8 @@ Scripted Life Workbench (`jubenrensheng-workbench`) is an AI generation workbenc
 
 The v1 runnable code is ready (see "Getting Started"); the four core capabilities below are implemented and verified locally.
 
+> For a step-by-step illustrated walkthrough (in Chinese), see the [User Manual](docs/user-manual.md).
+
 ## Table of Contents
 
 - [Features](#features)
