@@ -15,9 +15,9 @@
       const mode = localStorage.getItem(THEME_KEY);
       return mode === "light" || mode === "dark" || mode === "system"
         ? mode
-        : "system";
+        : "light";
     } catch {
-      return "system";
+      return "light";
     }
   }
 
@@ -46,6 +46,8 @@
       });
       q("#pageTitle").textContent = meta.title;
       q("#pageSub").textContent = meta.sub;
+      const crumb = q("#crumbCurrent");
+      if (crumb) crumb.textContent = meta.title;
       const navDetail = q("#navDetail");
       if (navDetail) {
         const current = getCurrent();
