@@ -1,0 +1,117 @@
+[
+  {
+    "name": "default theme is light",
+    "ok": true,
+    "detail": "{\"theme\":\"light\",\"mode\":\"light\"}"
+  },
+  {
+    "name": "fresh localStorage defaults to light",
+    "ok": true,
+    "detail": "light"
+  },
+  {
+    "name": "theme switcher exposes 4 options including 流光 (liuguang)",
+    "ok": true,
+    "detail": "浅色:light:true, 深色:dark:false, 流光:liuguang:false, 跟随系统:system:false"
+  },
+  {
+    "name": "clicking 流光 sets data-theme=liuguang, persists to localStorage and marks button pressed",
+    "ok": true,
+    "detail": "{\"theme\":\"liuguang\",\"mode\":\"liuguang\",\"stored\":\"liuguang\",\"pressed\":[\"流光\"]}"
+  },
+  {
+    "name": "refresh keeps 流光 theme from localStorage",
+    "ok": true,
+    "detail": "{\"theme\":\"liuguang\",\"mode\":\"liuguang\",\"stored\":\"liuguang\",\"pressed\":[\"流光\"]}"
+  },
+  {
+    "name": "OS color-scheme change does not override 流光",
+    "ok": true,
+    "detail": "liuguang"
+  },
+  {
+    "name": "existing light/dark/system modes still work",
+    "ok": true,
+    "detail": "{\"dark\":{\"theme\":\"dark\",\"stored\":\"dark\"},\"light\":{\"theme\":\"light\",\"stored\":\"light\"},\"system\":{\"theme\":\"light\",\"stored\":\"system\"}}"
+  },
+  {
+    "name": "invalid stored theme falls back to light",
+    "ok": true,
+    "detail": "{\"theme\":\"light\",\"mode\":\"light\",\"stored\":\"light\"}"
+  },
+  {
+    "name": "liuguang CSS variables match the requested palette",
+    "ok": true,
+    "detail": "{\"--bg\":\"#07070f\",\"--surface\":\"#1a0f2e\",\"--surface-2\":\"#12091f\",\"--sidebar-bg\":\"#0c0818\",\"--text\":\"#eae6ff\",\"--text-secondary\":\"#a79fc4\",\"--text-muted\":\"#9a91ba\",\"--accent\":\"#00f0ff\",\"--accent-fg\":\"#07070f\",\"--neon-cyan\":\"#00f0ff\",\"--neon-magenta\":\"#ff2e9a\",\"--neon-violet\":\"#8b5cf6\",\"--border\":\"#2e2054\",\"--input-bg\":\"#12091f\"}"
+  },
+  {
+    "name": "text contrast ratios are all >= 4.5:1 (deep background, light text)",
+    "ok": true,
+    "detail": "min 4.74 | {\"body text on bg\":16.5,\"body text on surface\":14.99,\"secondary text on bg\":8.03,\"secondary text on surface\":7.29,\"muted text on bg\":6.82,\"muted text on surface\":6.19,\"primary button text on cyan\":14.25,\"primary button text on violet\":4.74,\"primary button text on magenta\":5.84,\"hook text on surface\":8.64}"
+  },
+  {
+    "name": "computed body/sub/hint colors use #EAE6FF / #A79FC4 / #9A91BA",
+    "ok": true,
+    "detail": "{\"body\":\"rgb(234, 230, 255)\",\"sub\":\"rgb(167, 159, 196)\",\"hint\":\"rgb(154, 145, 186)\"}"
+  },
+  {
+    "name": "card border uses conic-gradient with rotating angle animation",
+    "ok": true,
+    "detail": "anim=rotate, angle 18.0023deg -> 49.4964deg"
+  },
+  {
+    "name": "title uses text gradient sweep animation",
+    "ok": true,
+    "detail": "anim=liuguang-title-sweep, clip=text, pos 5.71501% 0px -> 15.7132% 0px"
+  },
+  {
+    "name": "repeated list items (.proj/.scene) have no idle animation (performance)",
+    "ok": true,
+    "detail": "proj=none, scene=n/a"
+  },
+  {
+    "name": "divider pseudo-elements animate gradient flow",
+    "ok": true,
+    "detail": "topbar=liuguang-flow-x, footer=liuguang-flow-x"
+  },
+  {
+    "name": "scrollbar uses neon gradient in WebKit and neon fallback in Firefox",
+    "ok": true,
+    "detail": "{\"scrollInfo\":{\"color\":\"auto\",\"width\":\"auto\",\"webkit\":true},\"scrollbarColor\":\"auto\"}"
+  },
+  {
+    "name": "button hover triggers light-band sweep (::after) and neon hover border",
+    "ok": true,
+    "detail": "{\"anim\":\"liuguang-button-shine\",\"opacity\":\"0.988735\",\"border\":\"rgba(0, 240, 255, 0.6)\",\"shadow\":\"rgba(0, 240, 255, 0.18) 0px 0px 14px 0px, rgba(139, 92, 246, 0.12) 0px 0px 12px 0px inset\"}"
+  },
+  {
+    "name": "button :active shows neon outline",
+    "ok": true,
+    "detail": "{\"border\":\"rgb(0, 240, 255)\",\"shadow\":\"rgb(0, 240, 255) 0px 0px 0px 1px, rgba(0, 240, 255, 0.5) 0px 0px 16px 0px, rgba(139, 92, 246, 0.35) 0px 0px 14px 0px inset\",\"matches\":true}"
+  },
+  {
+    "name": "animations and hover do not shift layout",
+    "ok": true,
+    "detail": "{\"card\":{\"x\":280,\"y\":197.48,\"w\":1124,\"h\":588.75},\"title\":{\"x\":280,\"y\":84,\"w\":174.83,\"h\":29.89},\"primary\":{\"x\":303,\"y\":682.05,\"w\":78.02,\"h\":36},\"proj\":{\"x\":280,\"y\":853.03,\"w\":269,\"h\":251.59},\"themeSwitch\":{\"x\":16,\"y\":781.63,\"w\":211,\"h\":70.78}} vs {\"card\":{\"x\":280,\"y\":197.48,\"w\":1124,\"h\":588.75},\"title\":{\"x\":280,\"y\":84,\"w\":174.83,\"h\":29.89},\"primary\":{\"x\":303,\"y\":682.05,\"w\":78.02,\"h\":36},\"proj\":{\"x\":280,\"y\":853.03,\"w\":269,\"h\":251.59},\"themeSwitch\":{\"x\":16,\"y\":781.63,\"w\":211,\"h\":70.78}}"
+  },
+  {
+    "name": "project card border rotates on hover only",
+    "ok": true,
+    "detail": "{\"anim\":\"rotate\"}"
+  },
+  {
+    "name": "prefers-reduced-motion: reduce disables all liuguang animations",
+    "ok": true,
+    "detail": "{\"matches\":true,\"cardAnim\":\"none\",\"cardAngle\":\"0deg\",\"cardBg\":\"linear-gradient(rgb(26, 15, 46), rgb(26, 15, 46)), conic-gradient(rgb(0, 240, 255), rgb(139, 92, 246) 33%, rgb(255, 46, 154) 66%, rgb(0, 240, 255))\",\"titleAnim\":\"none\",\"titlePos\":\"0% 0px\",\"topbarAnim\":\"none\",\"footerAnim\":\"none\",\"buttonAfterDisplay\":\"none\",\"projAnim\":\"none\",\"rm2\":{\"cardAngle\":\"0deg\",\"titlePos\":\"0% 0px\"}}"
+  },
+  {
+    "name": "reduced-motion still keeps static neon border/title gradient",
+    "ok": true,
+    "detail": "static gradients retained"
+  },
+  {
+    "name": "mobile (390px): theme switch stays inside sidebar header and no horizontal overflow",
+    "ok": true,
+    "detail": "{\"theme\":\"liuguang\",\"switch\":{\"x\":264,\"y\":12,\"w\":110,\"h\":69.2},\"sidebar\":{\"x\":0,\"y\":0,\"w\":390,\"h\":139},\"topbarPosition\":\"relative\",\"topbarAfterPos\":\"absolute\",\"overflowX\":false}"
+  }
+]
