@@ -1,0 +1,552 @@
+/* ---------- 流光主题（liuguang）：赛博朋克霓虹流光 ----------
+   仅通过 html[data-theme="liuguang"] 覆盖变量与补充纯 CSS 动效，
+   不影响浅色 / 深色主题。所有动画只改变颜色、背景位置或自定义角度，
+   不改尺寸与文档流，避免布局抖动；重复列表项保持静态边框，
+   旋转动画仅用于少量面板与悬停态。 */
+
+@property --liuguang-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html[data-theme="liuguang"] {
+  color-scheme: dark;
+  --bg: #07070f;
+  --bg-rgb: 7, 7, 15;
+  --surface: #1a0f2e;
+  --surface-2: #12091f;
+  --sidebar-bg: #0c0818;
+  --border: #2e2054;
+  --border-strong: #4a3a78;
+  --text: #eae6ff;
+  --text-secondary: #a79fc4;
+  --text-muted: #9a91ba;
+  --accent: #00f0ff;
+  --accent-hover: #5cf6ff;
+  --accent-fg: #07070f;
+  --input-bg: #12091f;
+  --hover: #241544;
+  --active: #2c1a52;
+  --focus: rgba(0, 240, 255, 0.35);
+  --success: #2ef2b3;
+  --danger: #ff5c8a;
+  --hook: #ff8adf;
+  --shadow: 0 0 0 1px rgba(0, 240, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg:
+    0 0 0 1px rgba(0, 240, 255, 0.2), 0 0 26px rgba(0, 240, 255, 0.14),
+    0 18px 42px rgba(0, 0, 0, 0.55);
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff2e9a;
+  --neon-violet: #8b5cf6;
+  --neon-cyan-rgb: 0, 240, 255;
+  --neon-magenta-rgb: 255, 46, 154;
+  --neon-violet-rgb: 139, 92, 246;
+  --neon-gradient: linear-gradient(
+    115deg,
+    var(--neon-cyan) 0%,
+    var(--neon-violet) 55%,
+    var(--neon-magenta) 100%
+  );
+  --neon-gradient-hover: linear-gradient(
+    115deg,
+    #5cf6ff 0%,
+    #a78bfa 55%,
+    #ff5cb0 100%
+  );
+  --neon-flow: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-cyan),
+    var(--neon-violet),
+    var(--neon-magenta),
+    var(--neon-cyan),
+    transparent
+  );
+  --neon-border-static: conic-gradient(
+    from 0deg,
+    rgba(var(--neon-cyan-rgb), 0.55),
+    rgba(var(--neon-violet-rgb), 0.7) 33%,
+    rgba(var(--neon-magenta-rgb), 0.55) 66%,
+    rgba(var(--neon-cyan-rgb), 0.55)
+  );
+  --neon-track: #0b0717;
+  --liuguang-angle: 0deg;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* 非 WebKit 内核（如 Firefox）使用标准滚动条属性做霓虹兜底 */
+@supports not selector(::-webkit-scrollbar) {
+  html[data-theme="liuguang"] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-violet) var(--neon-track);
+  }
+}
+
+/* 页面底色：深紫黑 + 两处低饱和霓虹氛围光 */
+html[data-theme="liuguang"] body {
+  background:
+    radial-gradient(
+      1000px 620px at 88% -8%,
+      rgba(var(--neon-violet-rgb), 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      820px 520px at -8% 108%,
+      rgba(var(--neon-cyan-rgb), 0.11),
+      transparent 60%
+    ),
+    linear-gradient(165deg, var(--bg) 0%, var(--surface-2) 52%, var(--bg) 100%);
+}
+
+html[data-theme="liuguang"] ::selection {
+  background: rgba(var(--neon-cyan-rgb), 0.28);
+  color: var(--text);
+}
+
+/* 侧栏与顶栏 */
+html[data-theme="liuguang"] .sidebar {
+  border-right-color: transparent;
+  background:
+    linear-gradient(
+        180deg,
+        transparent,
+        var(--neon-cyan),
+        var(--neon-violet),
+        var(--neon-magenta),
+        transparent
+      )
+      right / 1px 100% no-repeat,
+    linear-gradient(
+      180deg,
+      var(--surface-2) 0%,
+      var(--sidebar-bg) 60%,
+      var(--bg) 100%
+    );
+}
+
+html[data-theme="liuguang"] .brand-mark {
+  background: linear-gradient(
+    135deg,
+    var(--neon-cyan),
+    var(--neon-violet) 55%,
+    var(--neon-magenta)
+  );
+  color: var(--accent-fg);
+  box-shadow:
+    0 0 16px rgba(var(--neon-cyan-rgb), 0.45),
+    0 0 28px rgba(var(--neon-violet-rgb), 0.3);
+}
+
+html[data-theme="liuguang"] .nav-item.active {
+  background: var(--active);
+  box-shadow:
+    inset 2px 0 0 var(--neon-cyan),
+    inset 0 0 18px rgba(var(--neon-violet-rgb), 0.18);
+}
+
+html[data-theme="liuguang"] .topbar {
+  border-bottom-color: transparent;
+  background: rgba(var(--bg-rgb), 0.82);
+}
+
+html[data-theme="liuguang"] .topbar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--neon-flow);
+  background-size: 200% 100%;
+  animation: liuguang-flow-x 6s linear infinite;
+  pointer-events: none;
+}
+
+html[data-theme="liuguang"] .sidebar-footer {
+  position: relative;
+  border-top-color: transparent;
+}
+
+html[data-theme="liuguang"] .sidebar-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--neon-flow);
+  background-size: 200% 100%;
+  animation: liuguang-flow-x 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes liuguang-flow-x {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* 卡片：旋转 conic-gradient 边框光晕（面板，@keyframes rotate） */
+html[data-theme="liuguang"] .card,
+html[data-theme="liuguang"] .overview-tile,
+html[data-theme="liuguang"] .config-actions {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(
+        from var(--liuguang-angle),
+        var(--neon-cyan),
+        var(--neon-violet) 33%,
+        var(--neon-magenta) 66%,
+        var(--neon-cyan)
+      )
+      border-box;
+  box-shadow:
+    0 0 18px rgba(var(--neon-violet-rgb), 0.16),
+    0 14px 34px rgba(0, 0, 0, 0.45);
+  animation: rotate 8s linear infinite;
+}
+
+/* 重复列表项（作品卡 / 故事板）用静态霓虹边框，悬停时才旋转，避免长动画拖累列表渲染 */
+html[data-theme="liuguang"] .proj,
+html[data-theme="liuguang"] .scene {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--neon-border-static) border-box;
+  box-shadow:
+    0 0 16px rgba(var(--neon-violet-rgb), 0.12),
+    0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="liuguang"] .proj:hover {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(
+        from var(--liuguang-angle),
+        var(--neon-cyan),
+        var(--neon-violet) 33%,
+        var(--neon-magenta) 66%,
+        var(--neon-cyan)
+      )
+      border-box;
+  box-shadow:
+    0 0 22px rgba(var(--neon-cyan-rgb), 0.22),
+    0 0 36px rgba(var(--neon-magenta-rgb), 0.14),
+    0 14px 30px rgba(0, 0, 0, 0.5);
+  animation: rotate 5s linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    --liuguang-angle: 360deg;
+  }
+}
+
+/* 标题：文字渐变扫光 */
+html[data-theme="liuguang"] .brand-name,
+html[data-theme="liuguang"] .view-head h1,
+html[data-theme="liuguang"] .content h2,
+html[data-theme="liuguang"] .card h3,
+html[data-theme="liuguang"] #detailView > h2#dTitle,
+html[data-theme="liuguang"] #detailView > h3 {
+  background-image: linear-gradient(
+    100deg,
+    var(--text) 0%,
+    var(--text) 30%,
+    var(--neon-cyan) 42%,
+    var(--neon-magenta) 52%,
+    var(--neon-violet) 60%,
+    var(--text) 72%,
+    var(--text) 100%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: liuguang-title-sweep 7s linear infinite;
+}
+
+@keyframes liuguang-title-sweep {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* 按钮：hover 光带扫过、active 霓虹描边 */
+html[data-theme="liuguang"] .content button:not(.key-toggle),
+html[data-theme="liuguang"] .new-btn,
+html[data-theme="liuguang"] .theme-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="liuguang"] .content button,
+html[data-theme="liuguang"] .new-btn,
+html[data-theme="liuguang"] .theme-btn {
+  isolation: isolate;
+}
+
+html[data-theme="liuguang"] .content button::after,
+html[data-theme="liuguang"] .new-btn::after,
+html[data-theme="liuguang"] .theme-btn::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -140%;
+  width: 70%;
+  height: 220%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 45%,
+    rgba(var(--neon-cyan-rgb), 0.35) 60%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+html[data-theme="liuguang"] .content button:hover:not(:disabled)::after,
+html[data-theme="liuguang"] .new-btn:hover::after,
+html[data-theme="liuguang"] .theme-btn:hover::after {
+  animation: liuguang-button-shine 0.75s ease-out;
+}
+
+@keyframes liuguang-button-shine {
+  0% {
+    left: -140%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    left: 160%;
+    opacity: 0;
+  }
+}
+
+html[data-theme="liuguang"] .content button:hover:not(:disabled),
+html[data-theme="liuguang"] .new-btn:hover,
+html[data-theme="liuguang"] .theme-btn:hover {
+  border-color: rgba(var(--neon-cyan-rgb), 0.6);
+  box-shadow:
+    0 0 14px rgba(var(--neon-cyan-rgb), 0.18),
+    inset 0 0 12px rgba(var(--neon-violet-rgb), 0.12);
+}
+
+html[data-theme="liuguang"] .content button:active:not(:disabled),
+html[data-theme="liuguang"] .new-btn:active,
+html[data-theme="liuguang"] .theme-btn:active {
+  border-color: var(--neon-cyan);
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--neon-cyan),
+    0 0 16px rgba(var(--neon-cyan-rgb), 0.5),
+    inset 0 0 14px rgba(var(--neon-violet-rgb), 0.35);
+}
+
+html[data-theme="liuguang"] .content button.primary {
+  border-color: transparent;
+  background: var(--neon-gradient);
+  color: var(--accent-fg);
+  box-shadow:
+    0 0 16px rgba(var(--neon-cyan-rgb), 0.35),
+    0 0 28px rgba(var(--neon-magenta-rgb), 0.2);
+}
+
+html[data-theme="liuguang"] .content button.primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--neon-gradient-hover);
+  color: var(--accent-fg);
+  box-shadow:
+    0 0 18px rgba(var(--neon-cyan-rgb), 0.5),
+    0 0 30px rgba(var(--neon-magenta-rgb), 0.3);
+}
+
+html[data-theme="liuguang"] .new-btn {
+  border-color: rgba(var(--neon-cyan-rgb), 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--neon-cyan-rgb), 0.14),
+    rgba(var(--neon-violet-rgb), 0.16) 55%,
+    rgba(var(--neon-magenta-rgb), 0.14)
+  );
+  box-shadow: 0 0 14px rgba(var(--neon-cyan-rgb), 0.12);
+}
+
+html[data-theme="liuguang"] .new-btn:hover {
+  border-color: var(--neon-cyan);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--neon-cyan-rgb), 0.24),
+    rgba(var(--neon-violet-rgb), 0.26) 55%,
+    rgba(var(--neon-magenta-rgb), 0.24)
+  );
+  box-shadow: 0 0 18px rgba(var(--neon-cyan-rgb), 0.3);
+}
+
+html[data-theme="liuguang"] .theme-btn[aria-pressed="true"] {
+  border-color: rgba(var(--neon-cyan-rgb), 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--neon-cyan-rgb), 0.16),
+    rgba(var(--neon-violet-rgb), 0.2) 55%,
+    rgba(var(--neon-magenta-rgb), 0.16)
+  );
+  color: var(--text);
+  box-shadow:
+    0 0 12px rgba(var(--neon-cyan-rgb), 0.25),
+    inset 0 0 10px rgba(var(--neon-violet-rgb), 0.2);
+}
+
+/* 输入控件焦点与下拉箭头 */
+html[data-theme="liuguang"] input[type="text"]:focus,
+html[data-theme="liuguang"] input[type="url"]:focus,
+html[data-theme="liuguang"] input[type="password"]:focus,
+html[data-theme="liuguang"] input:not([type]):focus,
+html[data-theme="liuguang"] select:focus,
+html[data-theme="liuguang"] textarea:focus,
+html[data-theme="liuguang"] .field input[type="url"]:focus,
+html[data-theme="liuguang"] .field input[type="password"]:focus {
+  border-color: var(--neon-cyan);
+  box-shadow:
+    0 0 0 3px var(--focus),
+    0 0 14px rgba(var(--neon-cyan-rgb), 0.22);
+}
+
+html[data-theme="liuguang"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300F0FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html[data-theme="liuguang"] button:focus-visible,
+html[data-theme="liuguang"] input:focus-visible,
+html[data-theme="liuguang"] select:focus-visible,
+html[data-theme="liuguang"] textarea:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+/* 其他细节 */
+html[data-theme="liuguang"] .hook {
+  text-shadow: 0 0 12px rgba(var(--neon-magenta-rgb), 0.35);
+}
+
+html[data-theme="liuguang"] .player {
+  box-shadow:
+    0 0 0 1px rgba(var(--neon-cyan-rgb), 0.28),
+    0 0 24px rgba(var(--neon-violet-rgb), 0.25);
+}
+
+html[data-theme="liuguang"] .opening .oh {
+  color: var(--hook);
+}
+
+/* 滚动条霓虹化（WebKit 渐变；Firefox 使用上方 scrollbar-color 兜底） */
+html[data-theme="liuguang"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-theme="liuguang"] ::-webkit-scrollbar-track {
+  background: var(--neon-track);
+}
+
+html[data-theme="liuguang"] ::-webkit-scrollbar-thumb {
+  border: 2px solid var(--neon-track);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--neon-cyan),
+    var(--neon-violet) 50%,
+    var(--neon-magenta)
+  );
+}
+
+html[data-theme="liuguang"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--accent-hover),
+    #a78bfa 50%,
+    #ff5cb0
+  );
+}
+
+html[data-theme="liuguang"] ::-webkit-scrollbar-corner {
+  background: var(--neon-track);
+}
+
+@media (max-width: 900px) {
+  html[data-theme="liuguang"] .sidebar {
+    border-bottom-color: transparent;
+    background:
+      linear-gradient(
+          90deg,
+          transparent,
+          var(--neon-cyan),
+          var(--neon-violet),
+          var(--neon-magenta),
+          transparent
+        )
+        bottom / 100% 1px no-repeat,
+      linear-gradient(
+        180deg,
+        var(--surface-2) 0%,
+        var(--sidebar-bg) 60%,
+        var(--bg) 100%
+      );
+  }
+
+  html[data-theme="liuguang"] .sidebar-footer::before {
+    display: none;
+  }
+
+  html[data-theme="liuguang"] .topbar {
+    position: relative;
+  }
+}
+
+/* 减弱动态效果：关闭流光主题的全部动画，保留静态霓虹外观 */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="liuguang"] .card,
+  html[data-theme="liuguang"] .overview-tile,
+  html[data-theme="liuguang"] .config-actions,
+  html[data-theme="liuguang"] .proj:hover,
+  html[data-theme="liuguang"] .brand-name,
+  html[data-theme="liuguang"] .view-head h1,
+  html[data-theme="liuguang"] .content h2,
+  html[data-theme="liuguang"] .card h3,
+  html[data-theme="liuguang"] #detailView > h2#dTitle,
+  html[data-theme="liuguang"] #detailView > h3,
+  html[data-theme="liuguang"] .topbar::after,
+  html[data-theme="liuguang"] .sidebar-footer::before {
+    animation: none !important;
+  }
+
+  html[data-theme="liuguang"] .brand-name,
+  html[data-theme="liuguang"] .view-head h1,
+  html[data-theme="liuguang"] .content h2,
+  html[data-theme="liuguang"] .card h3,
+  html[data-theme="liuguang"] #detailView > h2#dTitle,
+  html[data-theme="liuguang"] #detailView > h3 {
+    background-position: 0% 0;
+  }
+
+  html[data-theme="liuguang"] .content button::after,
+  html[data-theme="liuguang"] .new-btn::after,
+  html[data-theme="liuguang"] .theme-btn::after {
+    display: none !important;
+  }
+}

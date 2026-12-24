@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>人生副本 AI 生成</title>
     <script>
-      // 在样式生效前定好主题，避免刷新时闪一下。默认浅色，克制自然。
+      // 在样式生效前定好主题，避免刷新时闪一下。默认浅色，克制自然；可选「流光」霓虹主题。
       (function () {
         var key = "jbrs-theme-mode";
         var mode = "light";
@@ -14,17 +14,27 @@
         } catch (e) {
           /* 隐私模式拿不到 localStorage 时按浅色主题 */
         }
+        if (
+          mode !== "light" &&
+          mode !== "dark" &&
+          mode !== "liuguang" &&
+          mode !== "system"
+        ) {
+          mode = "light";
+        }
         var dark =
           mode === "dark" ||
           (mode === "system" &&
             window.matchMedia &&
             window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.theme =
+          mode === "liuguang" ? "liuguang" : dark ? "dark" : "light";
         document.documentElement.dataset.themeMode = mode;
       })();
     </script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/config-page.css" />
+    <link rel="stylesheet" href="/theme-liuguang.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -164,6 +174,14 @@
               aria-pressed="false"
             >
               深色
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-mode="liuguang"
+              aria-pressed="false"
+            >
+              流光
             </button>
             <button
               type="button"
