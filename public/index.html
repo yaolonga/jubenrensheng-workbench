@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>人生副本 AI 生成</title>
     <script>
-      // 在样式生效前定好主题，避免刷新时闪一下。
+      // 在样式生效前定好主题，避免刷新时闪一下。默认浅色，克制自然。
       (function () {
         var key = "jbrs-theme-mode";
-        var mode = "system";
+        var mode = "light";
         try {
-          mode = localStorage.getItem(key) || "system";
+          mode = localStorage.getItem(key) || "light";
         } catch (e) {
-          /* 隐私模式拿不到 localStorage 时按系统主题 */
+          /* 隐私模式拿不到 localStorage 时按浅色主题 */
         }
         var dark =
           mode === "dark" ||
@@ -180,14 +180,22 @@
 
       <div class="main">
         <header class="topbar">
-          <div class="page-heading">
-            <h1 id="pageTitle">作品库</h1>
-            <p class="sub" id="pageSub">新建作品 · 管理你的剧本项目</p>
-          </div>
+          <nav class="crumbs" aria-label="面包屑">
+            <span>工作台</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span class="crumb-current" id="crumbCurrent">作品库</span>
+          </nav>
           <div id="health" class="health" role="status">正在检查服务状态…</div>
         </header>
 
         <main class="content">
+          <header class="view-head">
+            <div>
+              <h1 id="pageTitle">作品库</h1>
+              <p class="sub" id="pageSub">新建作品 · 管理你的剧本项目</p>
+            </div>
+          </header>
+
           <!-- 作品库 -->
           <section id="libraryView">
             <h2>新建作品</h2>
