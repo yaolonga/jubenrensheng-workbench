@@ -13,7 +13,10 @@
   function getThemeMode() {
     try {
       const mode = localStorage.getItem(THEME_KEY);
-      return mode === "light" || mode === "dark" || mode === "system"
+      return mode === "light" ||
+        mode === "dark" ||
+        mode === "liuguang" ||
+        mode === "system"
         ? mode
         : "light";
     } catch {
@@ -23,7 +26,8 @@
 
   function applyTheme(mode) {
     const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.theme =
+      mode === "liuguang" ? "liuguang" : dark ? "dark" : "light";
     document.documentElement.dataset.themeMode = mode;
     document.querySelectorAll(".theme-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.themeMode === mode));

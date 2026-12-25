@@ -254,7 +254,7 @@ textarea {
 
 .theme-switch {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--border);
@@ -269,6 +269,7 @@ textarea {
   background: transparent;
   color: var(--text-secondary);
   font-size: 11.5px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
